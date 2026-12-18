@@ -1,0 +1,35 @@
+{
+  "name": "final",
+  "split": "test",
+  "max_steps": 8,
+  "settings": {},
+  "mode": "agent",
+  "tasks": 60,
+  "solved": 0.75,
+  "solved_by_tier": {
+    "A": 1.0,
+    "B": 0.8888888888888888,
+    "C": 0.75,
+    "D": 0.6666666666666666,
+    "E": 0.625
+  },
+  "tasks_by_tier": {
+    "A": 4,
+    "B": 9,
+    "C": 24,
+    "D": 15,
+    "E": 8
+  },
+  "steps": 4.133333333333334,
+  "prompt_tokens": 6779.666666666667,
+  "new_tokens": 209.66666666666666,
+  "seconds_per_task": 36.89412454764048,
+  "minutes": 36.89412454764048,
+  "signals": {
+    "no_tool_call": 1,
+    "out_of_steps": 7,
+    "repeated_call": 26,
+    "tool_error": 9
+  },
+  "system_prompt": "# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"find_member\", \"description\": \"Find lab members by name.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"list_members\", \"description\": \"List the members of the lab.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"role\": {\"type\": \"string\"}, \"group\": {\"type\": \"string\"}, \"advisor\": {\"type\": \"string\"}}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"find_equipment\", \"description\": \"Find equipment by name.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"list_equipment\", \"description\": \"List the equipment of the lab.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"room\": {\"type\": \"string\"}, \"manager\": {\"type\": \"string\"}, \"category\": {\"type\": \"string\"}, \"status\": {\"type\": \"string\"}}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"list_rooms\", \"description\": \"List the rooms of the lab.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}}\n{\"type\": \"function\", \"function\": {\"name\": \"get_bookings\", \"description\": \"Get the room bookings of a day.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"date\": {\"type\": \"string\"}, \"room\": {\"type\": \"string\"}}, \"required\": [\"date\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"book_room\", \"description\": \"Book a room.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"room\": {\"type\": \"string\"}, \"date\": {\"type\": \"string\"}, \"start\": {\"type\": \"string\"}, \"end\": {\"type\": \"string\"}, \"member\": {\"type\": \"string\"}}, \"required\": [\"room\", \"date\", \"start\", \"end\", \"member\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"cancel_booking\", \"description\": \"Cancel a booking.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"booking_id\": {\"type\": \"string\"}}, \"required\": [\"booking_id\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"search_handbook\", \"description\": \"Search the lab handbook.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\"}}, \"required\": [\"query\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"calculator\", \"description\": \"Evaluate an arithmetic expression.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"expression\": {\"type\": \"string\"}}, \"required\": [\"expression\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"find_free_rooms\", \"description\": \"Find the rooms that can be booked, are large enough and are free for the whole time slot, sorted from the smallest to the largest capacity.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"date\": {\"type\": \"string\", \"description\": \"The day, in the form YYYY-MM-DD.\"}, \"start\": {\"type\": \"string\", \"description\": \"The start time, in the form HH:MM.\"}, \"end\": {\"type\": \"string\", \"description\": \"The end time, in the form HH:MM.\"}, \"min_capacity\": {\"type\": \"integer\", \"description\": \"The number of people who must fit in the room.\"}}, \"required\": [\"date\", \"start\", \"end\"]}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nYou are the assistant of Aoba Lab, a university research lab. Today is Monday, 2026-12-07.\nAnswer questions about the lab and carry out requests of its members.\nGuidelines:\n- Finish with a line of the form \"Answer: ...\" that contains only the answer.\n- If a tool result gives you a lead (a name, a room, an id), use it with another tool to continue until you have the final answer.\n- If you have already looked where the information should be and it is not there, do not repeat the same call. The information does not exist: finish with \"Answer: unknown\".\n- Never answer with a role such as \"his advisor\" or \"the manager\": look up that person and give their name.\n- If a tool returns an error, read the message and try another way to do what was asked instead of giving up.\n- Only change the bookings that the user asked you to change.\n- Answer exactly what the user asked for: a name if a name is asked, a number if a number is asked."
+}
