@@ -2,7 +2,7 @@
 
 > Course project from **Multimodal Intelligent System Design (MISD)**, The University of Tokyo, School of Engineering (Fall 2026), done during my exchange from INSA Lyon.
 >
-> **What is in this repository:** my report and my results. The assignment's starter code, tests and data pipeline were provided by the course and are **not** published here; The missing components were coded with heavy help from AI coding assistants; my own work was mainly running the experiments, designing the ablations, analysing the results and writing the report.
+> **What is in this repository:** my report and my results. The assignment's starter code, tests and data pipeline were provided by the course and are **not** published here. The missing components were coded with heavy help from AI coding assistants; my own work was mainly running the experiments, designing the ablations, analysing the results and writing the report.
 
 ## Summary
 I turned Qwen3.5-2B into the **assistant of a (fictional) research lab** that answers questions and books rooms with 10 tools (member lookup, equipment, bookings, handbook search, calculator), **without any agent framework**, and improved it through measured iterations.
