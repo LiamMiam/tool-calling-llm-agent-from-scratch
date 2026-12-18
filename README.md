@@ -1,13 +1,13 @@
-# A Tool-Calling LLM Agent Built by Hand
+# A Tool-Calling LLM Agent Without a Framework
 
 > Course project from **Multimodal Intelligent System Design (MISD)**, The University of Tokyo, School of Engineering (Fall 2026), done during my exchange from INSA Lyon.
 >
-> **What is in this repository:** my report and my results. The assignment's starter code, tests and data pipeline were provided by the course and are **not** published here; I implemented the core components described below inside that framework and ran all experiments myself.
+> **What is in this repository:** my report and my results. The assignment's starter code, tests and data pipeline were provided by the course and are **not** published here; The missing components were coded with heavy help from AI coding assistants; my own work was mainly running the experiments, designing the ablations, analysing the results and writing the report.
 
 ## Summary
 I turned Qwen3.5-2B into the **assistant of a (fictional) research lab** that answers questions and books rooms with 10 tools (member lookup, equipment, bookings, handbook search, calculator), **without any agent framework**, and improved it through measured iterations.
 
-**Components I implemented:** system-prompt construction in the exact Qwen chat template, a **regex tool-call parser** robust to malformed outputs, tool execution with type conversion and error handling (errors are returned to the model as observations), and the **agent loop** (ReAct style). All 37 tests pass.
+**Components completed in the course framework:** system-prompt construction in the exact Qwen chat template, a **regex tool-call parser** robust to malformed outputs, tool execution with type conversion and error handling (errors are returned to the model as observations), and the **agent loop** (ReAct style). All 37 tests pass.
 
 ## Results
 | | Dev tasks (40) | Unseen test tasks (60) | Model calls / task |
